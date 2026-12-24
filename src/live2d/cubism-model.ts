@@ -1,7 +1,6 @@
 import {
 	CubismUserModel,
 	ACubismMotion,
-	CsmVector,
 	CubismIdHandle,
 	CubismEyeBlink
 } from './live2d-sdk';
@@ -13,17 +12,13 @@ interface MotionResources {
 export default class AppCubismUserModel extends CubismUserModel {
 	private motionResources: MotionResources;
 	private expressionResources: MotionResources;
-	private lipSyncParamIds = new CsmVector<CubismIdHandle>();
-	private eyeBlinkParamIds = new CsmVector<CubismIdHandle>();
+	private lipSyncParamIds: CubismIdHandle[] = [];
+	private eyeBlinkParamIds: CubismIdHandle[] = [];
 
 	constructor() {
 		super();
 		this.motionResources = {};
 		this.expressionResources = {};
-		this.lipSyncParamIds = new CsmVector<CubismIdHandle>();
-		this.eyeBlinkParamIds = new CsmVector<CubismIdHandle>();
-		this._lipsync = false;
-
 	}
 
 	/**
@@ -39,7 +34,7 @@ export default class AppCubismUserModel extends CubismUserModel {
 	 * @param id 目ぱち用ID
 	 */
 	public addEyeBlinkParameterId(id: CubismIdHandle) {
-		this.eyeBlinkParamIds.pushBack(id);
+		this.eyeBlinkParamIds.push(id);
 	}
 
 	/**
@@ -47,7 +42,7 @@ export default class AppCubismUserModel extends CubismUserModel {
 	 * @param id 口パク用ID
 	 */
 	public addLipSyncParameterId(id: CubismIdHandle) {
-		this.lipSyncParamIds.pushBack(id);
+		this.lipSyncParamIds.push(id);
 	}
 
 	/**
@@ -113,7 +108,7 @@ export default class AppCubismUserModel extends CubismUserModel {
 	public startExpressionByName(name: string) {
 		const expression = this.expressionResources[name];
 		if (!expression) return;
-		this._expressionManager.startMotionPriority(expression, false, 1);
+		this._expressionManager.startMotion(expression, false);
 	}
 
 	/**

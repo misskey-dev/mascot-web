@@ -39,10 +39,6 @@ type CubismIdHandle = cubismid.Live2DCubismFramework.CubismIdHandle;
 import * as cubismeyeblink from '@lib/CubismWebFramework/src/effect/cubismeyeblink';
 class CubismEyeBlink extends cubismeyeblink.Live2DCubismFramework.CubismEyeBlink {}
 
-// type
-import * as csmvector from '@lib/CubismWebFramework/src/type/csmvector';
-class CsmVector<T> extends csmvector.Live2DCubismFramework.csmVector<T> {}
-
 export {
 	CubismFramework,
 	ICubismModelSetting,
@@ -54,8 +50,7 @@ export {
 	CubismExpressionMotion,
 	CubismMotionManager,
 	CubismPhysics,
-	CubismEyeBlink,
-	CsmVector
+	CubismEyeBlink
 };
 
 export type {
