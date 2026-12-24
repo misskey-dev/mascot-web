@@ -30,6 +30,9 @@ const DEFAULT_OPTION: Live2dRendererOption = {
 	scale: 1,
 };
 
+// シェーダーはFrameworkが実行時にfetchする
+const SHADER_PATH = import.meta.env.BASE_URL + 'lib/CubismWebFramework/Shaders/WebGL/';
+
 let isFrameworkInitialized = false;
 
 export class Live2dRenderer {
@@ -46,8 +49,8 @@ export class Live2dRenderer {
 		 * WebGLコンテキストの初期化
 		 */
 
-		const gl = this.canvas.getContext('webgl');
-		if (gl === null) throw new Error('WebGL未対応のブラウザです。');
+		const gl = this.canvas.getContext('webgl2');
+		if (gl === null) throw new Error('WebGL2未対応のブラウザです。');
 
 		gl.enable(gl.BLEND);
 		gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -87,7 +90,7 @@ export class Live2dRenderer {
 		this.model.loadModel(moc3ArrayBuffer);
 
 		// レンダラの作成（bindTextureより先にやっておく）
-		this.model.createRenderer();
+		this.model.createRenderer(this.canvas.width, this.canvas.height);
 
 		// テクスチャをレンダラに設定
 		let i = 0;
@@ -212,7 +215,7 @@ export class Live2dRenderer {
 			this.model.getRenderer().setRenderState(frameBuffer, viewport);
 
 			// モデルの描画
-			this.model.getRenderer().drawModel();
+			this.model.getRenderer().drawModel(SHADER_PATH);
 
 			lastUpdateTime = time;
 

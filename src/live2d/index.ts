@@ -1,8 +1,8 @@
 import { FacePoint } from './face-point';
-import { Live2dRenderer } from './renderer';
+import type { Live2dRenderer } from './renderer';
 import { getAngle, getDistance } from './math-util';
 
-const CUBISM_CORE_URL = 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js';
+const CUBISM_CORE_URL = 'https://cubism.live2d.com/sdk-web/core/live2dcubismcore.min.js';
 
 const MODEL_PATH = './misskey/live2d/ai/web/';
 const MODEL_FILES = {
@@ -60,7 +60,8 @@ export function load(canvas: HTMLCanvasElement, options: { x: number; y: number;
 
 async function main(canvas: HTMLCanvasElement, options: { x: number; y: number; scale: number; eyeX?: number; eyeY?: number; }) {
 	try {
-		const [model, moc3, physics, textures, expressions, motions] = await Promise.all([
+		const [{ Live2dRenderer }, model, moc3, physics, textures, expressions, motions] = await Promise.all([
+			import('./renderer'),
 			fetch(MODEL_FILES.model3).then(res => res.arrayBuffer()),
 			fetch(MODEL_FILES.moc3).then(res => res.arrayBuffer()),
 			fetch(MODEL_FILES.physics3).then(res => res.arrayBuffer()),
@@ -146,8 +147,8 @@ async function main(canvas: HTMLCanvasElement, options: { x: number; y: number; 
 		}, false);
 
 		return renderer;
-	} catch(e) {
-		alert(e.message);
-		console.error(e);
+	} catch(err: any) {
+		alert(err.message);
+		console.error(err);
 	}
 }
